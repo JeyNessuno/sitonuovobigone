@@ -3,7 +3,7 @@
 Website of the Frutteria Bigone fruit stand (Vignola, Italy). A static site: plain HTML, CSS and JavaScript, no build step.
 The fruit, vegetables, preserves and news come from a public Google Sheet that the page reads in the visitor's browser.
 
-- Live: https://jeynessuno.github.io/sitonuovobigone/ (news page: `/novita/`, meant as the Instagram bio link)
+- Live: https://frutteriabigone.it/ (news page: `/novita/`, meant as the Instagram bio link)
 - Site files: `docs/` (GitHub Pages: Settings → Pages → branch `main`, folder `/docs`)
 - `assets/`: original photos and unused images, kept for later (not published)
 - `test/`: run `node test/sheet.test.js` after changing `docs/sheet.js`

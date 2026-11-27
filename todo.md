@@ -13,14 +13,17 @@ Things not done yet (or deliberately left as they are). The site lives in `docs/
 
 ## Decisions pending
 - [x] **Map and cookie consent**: solved. The map is now a static picture (`docs/img/mappa.jpg`, a capture of the Google embed with its logo and attribution, cropped so the rating card is not shown: Google draws "4.9 ★" with a single star, which looked like a one-star review) that links to Google Maps, so no Google cookies are set. The uncropped capture is in `assets/map-original/`. Recapture only if the area changes.
-- [ ] **Public URL.** `docs/index.html`, `docs/novita/index.html`, `docs/sitemap.xml` and `docs/robots.txt` use `https://jeynessuno.github.io/sitonuovobigone/`. If the address changes (custom domain), update those four files.
+- [x] **Public URL**: `https://frutteriabigone.it/`, written in `docs/index.html` (also inside the JSON-LD block), `docs/novita/index.html`, `docs/sitemap.xml`, `docs/robots.txt` and `docs/CNAME`.
+- [ ] **Domain DNS (Aruba)**: delete the `@` A record `62.149.128.40`, keep the four `185.199.108-111.153` records and the `www` CNAME. Then Settings → Pages → Enforce HTTPS.
 
 ## After deploying
 - [ ] Settings → Pages → Deploy from branch → `main` / `/docs`.
 - [ ] Put `…/novita/` as the only link in the Instagram bio.
 - [ ] Check on real phones (iPhone Safari, Android Chrome) and run Lighthouse.
 - [ ] Share the link in WhatsApp/Instagram once to check the preview image (`docs/img/og.jpg`).
-- [ ] Add the site to Google Search Console (the sitemap is already in `docs/`).
+- [ ] Add the site to Google Search Console and submit `https://frutteriabigone.it/sitemap.xml`.
+- [ ] Google Business Profile (the Maps listing): set the website to `https://frutteriabigone.it`, hours to always open, and add recent photos.
+- [ ] Test the home page in Google's Rich Results Test (structured data). If the address, hours or social links change, update the JSON-LD block in `docs/index.html` too.
 
 ## Known and accepted (check after each sheet edit)
 The site reads the Google Sheet directly, so after editing it, reload the site and check the change.
