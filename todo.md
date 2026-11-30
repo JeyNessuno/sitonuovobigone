@@ -6,7 +6,7 @@ Things not done yet (or deliberately left as they are). The site lives in `docs/
 - [x] **Intro video**: now a YouTube embed (privacy mode, loaded only when the button is pressed; video id `UL_gEU1mOwU`, set in the script at the bottom of `docs/index.html`). The local mp4 files and poster were deleted.
 - [x] **New photos of staff and pets** (Miele, Moretta, Fortuna, Arya added; originals in `assets/team-originals/`).
 - [x] **Hero image**: now the drone photos (front by default, round-arrow buttons flip the photo to the back; `docs/img/house_front_*.webp` / `house_back_*.webp` at 1280, 1920 and 2560 px wide (the browser picks by screen size), full-size originals in `assets/house-originals/`). To go back to the cherry photo, change `class="hero"` to `class="hero cherry"` in `docs/index.html` (one word; the flip photos and arrows hide themselves). Still open: the house sits behind the title/buttons, so consider moving the text if the photos should show more.
-- [ ] Optional: **higher-quality logo** for the app icon (`docs/img/apple-touch-icon.png` and `favicon.png` are made from the 2410 px logo in `assets/`).
+- [x] **Icons**, all made from the 2410 px logo in `assets/`: every one shows the whole logo, on white (strokes slightly thickened below 100 px so they stay visible): `docs/favicon.ico`, `docs/img/favicon.png`, `apple-touch-icon.png`, and `icon-192.png` / `icon-512.png` (listed in `docs/site.webmanifest`).
 
 - [ ] **`Stato` tab in the sheet**: create it (A1 `Modalità`, A2 `aperto` or `su richiesta`) and paste the updated `guida-foglio.tsv` into `Guida`.
 
