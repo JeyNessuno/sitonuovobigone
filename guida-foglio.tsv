@@ -1,13 +1,13 @@
 GUIDA PER AGGIORNARE IL SITO	Il sito legge questo foglio: quello che scrivi qui compare sul sito. Non serve toccare altro.
 	
 📌 COME FUNZIONA	
-Cosa legge il sito	I fogli Frutta, Orto, Lavorati e Blog. Ogni volta che qualcuno apre il sito, legge i dati aggiornati.
+Cosa legge il sito	I fogli Frutta, Orto, Lavorati, Stato e Blog. Ogni volta che qualcuno apre il sito, legge i dati aggiornati.
 Quanto ci mette	Di solito pochi minuti, a volte fino a 10. Se non vedi la modifica, ricarica la pagina.
-Cosa NON si cambia da qui	Foto, indirizzo, storia, squadra, video. Per quelle serve modificare il sito: chiedi a chi lo gestisce.
+Cosa NON si cambia da qui	Foto, indirizzo, orari, storia, squadra, video. Per quelle serve modificare il sito: chiedi a chi lo gestisce.
 Il foglio è pubblico	Chiunque abbia il link può leggerlo. Non scrivere telefoni privati o dati riservati.
 	
 ⚠️ REGOLE D'ORO	
-1. Non cambiare i nomi dei fogli	Devono restare esattamente: Frutta, Orto, Lavorati, Blog.
+1. Non cambiare i nomi dei fogli	Devono restare esattamente: Frutta, Orto, Lavorati, Stato, Blog.
 2. Non cancellare la riga 1	È l'intestazione (i titoli delle colonne): il sito la salta sempre.
 3. Mesi sempre in numeri	Scrivi 5, non maggio.
 4. Non cambiare la condivisione	Deve restare: chiunque abbia il link può visualizzare. Altrimenti il sito non legge più nulla.
@@ -29,6 +29,13 @@ Aggiungere o togliere	Aggiungi una riga nuova in fondo. Per togliere un prodotto
 In cima al sito	La frase «Ora al banchetto» mostra solo la frutta di stagione del mese (non Orto né Lavorati).
 Se la frutta è finita	Il sito scrive da solo «La frutta riposa. Si riparte a…» con il prossimo mese.
 Ogni anno	Ricontrolla i mesi di inizio e fine: il raccolto cambia da un anno all'altro.
+	
+🚪 STATO · aperto o su richiesta	Si cambia a mano: non dipende dai mesi della frutta.
+A1	Il titolo della colonna: Modalità
+A2 · aperto	Il sito scrive che il banchetto è self-service, aperto dalle 8 alle 20.
+A2 · su richiesta	Il sito scrive che si vende solo su richiesta e invita a scrivere su Instagram.
+Scritto male o vuoto	Il sito dice di chiedere su Instagram in caso di dubbio. Controlla sempre il sito.
+Quando cambiarlo	Il giorno in cui inizia o finisce il periodo su richiesta.
 	
 📰 BLOG · novità, eventi, sconti	
 Nuovo post	Aggiungi SEMPRE una riga in fondo: l'ultima riga è la più recente e compare per prima.

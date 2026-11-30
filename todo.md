@@ -8,6 +8,8 @@ Things not done yet (or deliberately left as they are). The site lives in `docs/
 - [x] **Hero image**: now the drone photos (front by default, round-arrow buttons flip the photo to the back; `docs/img/house_front_*.webp` / `house_back_*.webp` at 1280, 1920 and 2560 px wide (the browser picks by screen size), full-size originals in `assets/house-originals/`). To go back to the cherry photo, change `class="hero"` to `class="hero cherry"` in `docs/index.html` (one word; the flip photos and arrows hide themselves). Still open: the house sits behind the title/buttons, so consider moving the text if the photos should show more.
 - [ ] Optional: **higher-quality logo** for the app icon (`docs/img/apple-touch-icon.png` and `favicon.png` are made from the 2410 px logo in `assets/`).
 
+- [ ] **`Stato` tab in the sheet**: create it (A1 `Modalità`, A2 `aperto` or `su richiesta`) and paste the updated `guida-foglio.tsv` into `Guida`.
+
 ## Contacts
 - [ ] **WhatsApp Business link** (`https://wa.me/<number>`) and/or a **form that hides the email** (Formspree / Web3Forms). For now the only contact is the Instagram DM (`https://ig.me/m/_frutteria_bigone`).
 
@@ -22,14 +24,14 @@ Things not done yet (or deliberately left as they are). The site lives in `docs/
 - [ ] Check on real phones (iPhone Safari, Android Chrome) and run Lighthouse.
 - [ ] Share the link in WhatsApp/Instagram once to check the preview image (`docs/img/og.jpg`).
 - [ ] Add the site to Google Search Console and submit `https://frutteriabigone.it/sitemap.xml`.
-- [ ] Google Business Profile (the Maps listing): set the website to `https://frutteriabigone.it`, hours to always open, and add recent photos.
+- [ ] Google Business Profile (the Maps listing): set the website to `https://frutteriabigone.it`, hours 8–20 (update it during on-request periods), and add recent photos.
 - [ ] Test the home page in Google's Rich Results Test (structured data). If the address, hours or social links change, update the JSON-LD block in `docs/index.html` too.
 
 ## Known and accepted (check after each sheet edit)
 The site reads the Google Sheet directly, so after editing it, reload the site and check the change.
 - Tabs: `Frutta`, `Orto`, `Lavorati` (jams, preserves and other things you make), `Blog`. All three lists use the columns `name | Inizio | Fine | Emoji`. In `Lavorati`, leaving Inizio and Fine empty means all year. Lavorati never appear in the hero line.
 - Row 1 of each tab is always treated as the header; a fruit typed in row 1 is lost.
-- A misspelled tab name makes Google return the first tab (wrong data, no error). Tabs: `Frutta`, `Orto`, `Blog`.
+- A misspelled tab name makes Google return the first tab (wrong data, no error). Tabs: `Frutta`, `Orto`, `Lavorati`, `Stato`, `Blog`.
 - Months must be numbers 1–12; a row with a bad month is skipped.
 - Blog: `Data` is only display text; `Dal` / `Al` decide when a post shows. Writing the year (`dd/mm/yyyy`) is best. Without a year it means this year, so a post that crosses New Year (e.g. 20/12 → 5/1) needs the years written, or it may hide too early. Details in `README.md`.
 - The sheet is read through Google's `gviz` address, which is unofficial. If it ever stops working, switch to File → Share → "Publish to web" (CSV link).

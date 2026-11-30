@@ -1,7 +1,7 @@
 // Prova le funzioni di docs/sheet.js. Uso:  node test/sheet.test.js
 const assert=require('node:assert'),fs=require('node:fs'),vm=require('node:vm');
 const code=fs.readFileSync(__dirname+'/../docs/sheet.js','utf8');
-const {csv,inRange,giorno,visibile,fatti,quando}=vm.runInNewContext(code+';({csv,inRange,giorno,visibile,fatti,quando})',{fetch(){},document:{}});
+const {csv,inRange,giorno,visibile,fatti,quando,modo}=vm.runInNewContext(code+';({csv,inRange,giorno,visibile,fatti,quando,modo})',{fetch(){},document:{}});
 const d=(y,m,g)=>new Date(y,m-1,g),T=x=>x&&x.getTime(),json=x=>JSON.stringify(x);
 const uguali=(a,b)=>assert.equal(json(a),json(b)); // confronta come testo: le liste del sandbox hanno un altro prototipo
 
@@ -41,4 +41,9 @@ uguali(fatti([['Pere','7','13','🍐'],['','5','6','x'],[' Kiwi ','10','10','']]
 
 // quando
 assert.equal(quando(1,12),"tutto l'anno");assert.equal(quando(5,5),'maggio');assert.equal(quando(5,7),'maggio – luglio');
+// modo: solo la cella A2; maiuscole e spazi non contano
+const m=v=>modo([['Modalità'],[v]]);
+assert.equal(m(' Aperto '),'aperto');assert.equal(m('Su  Richiesta'),'richiesta');assert.equal(m('su ordinazione'),'richiesta');
+assert.equal(m(''),'');assert.equal(m('chiuso'),'');assert.equal(modo([]),'');
+assert.equal(modo([['Frutta di stagione'],['Ciliegie','5','7']]),''); // tab Stato mancante: Google dà Frutta
 console.log('Tutti i test passati.');

@@ -15,9 +15,17 @@ const quando=(a,f)=>a==1&&f==12?"tutto l'anno":a==f?NOMI[a-1]:`${NOMI[a-1]} – 
 // Righe Frutta/Orto/Lavorati: [nome, inizio, fine, emoji]. Con tuttoAnno, Inizio e Fine vuoti valgono tutto l'anno.
 const fatti=(rows,tuttoAnno)=>rows.map(r=>{const v=!(r[1]||'').trim()&&!(r[2]||'').trim()&&tuttoAnno;return[(r[0]||'').trim(),v?1:+r[1],v?12:+r[2],(r[3]||'').trim()||'●']}).filter(r=>r[0]&&r[1]>=1&&r[1]<=12&&r[2]>=1&&r[2]<=12);
 
-// Righe del foglio (intestazione esclusa). Se il tab non esiste Google restituisce il primo: lo controlla chi chiama.
-const tab=name=>fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(name)}`)
+// Righe del foglio (intestazione compresa). Se il tab non esiste Google restituisce il primo: lo controlla chi chiama.
+const tab=(name,extra='')=>fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(name)}${extra}`)
  .then(r=>r.ok?r.text():Promise.reject()).then(csv);
+
+// Tab Stato, cella A2: "aperto" o "su richiesta". Altro testo (anche il tab mancante) = modalità sconosciuta.
+const modo=rows=>{const v=((rows[1]||[])[0]||'').trim().toLowerCase().replace(/\s+/g,' ');
+ return v=='aperto'?'aperto':v=='su richiesta'||v=='su ordinazione'?'richiesta':''};
+const STATI={aperto:'Banchetto self-service aperto dalle 8 alle 20.',richiesta:'In questo periodo vendiamo solo su richiesta: scriveteci su Instagram.'};
+// Scrive la modalità in .stato e mostra solo i [data-modo] giusti. Se è sconosciuta resta quello scritto nella pagina.
+function stato(m){if(!m)return;document.querySelectorAll('.stato').forEach(e=>e.textContent=STATI[m]);
+ document.querySelectorAll('[data-modo]').forEach(e=>e.hidden=e.dataset.modo!=m)}
 
 // Data nel foglio: gg/mm/aaaa, gg/mm (senza anno = anno corrente) o aaaa-mm-gg. Cella vuota o illeggibile = nessun limite.
 const giorno=(v,oggi=new Date())=>{const s=(v||'').trim();let m=s.match(/^(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?$/),y,mo,d,senza=false;
