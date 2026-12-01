@@ -22,7 +22,7 @@ const tab=(name,extra='')=>fetch(`https://docs.google.com/spreadsheets/d/${SHEET
 // Tab Stato, cella A2: "aperto" o "su richiesta". Altro testo (anche il tab mancante) = modalità sconosciuta.
 const modo=rows=>{const v=((rows[1]||[])[0]||'').trim().toLowerCase().replace(/\s+/g,' ');
  return v=='aperto'?'aperto':v=='su richiesta'||v=='su ordinazione'?'richiesta':''};
-const STATI={aperto:'Banchetto self-service aperto dalle 8 alle 20.',richiesta:'In questo periodo vendiamo solo su richiesta: scriveteci su Instagram.'};
+const STATI={aperto:'Banchetto self-service aperto dalle 8 alle 20.',richiesta:'In questo periodo vendiamo solo su ordinazione: scriveteci su Instagram.'};
 // Scrive la modalità in .stato e mostra solo i [data-modo] giusti. Se è sconosciuta resta quello scritto nella pagina.
 function stato(m){if(!m)return;document.querySelectorAll('.stato').forEach(e=>e.textContent=STATI[m]);
  document.querySelectorAll('[data-modo]').forEach(e=>e.hidden=e.dataset.modo!=m)}
