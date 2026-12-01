@@ -9,20 +9,28 @@
 <meta property="og:site_name" content="Frutteria Bigone"><meta property="og:locale" content="it_IT">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://frutteriabigone.it/novita/">
-<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../img/favicon.png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><link rel="stylesheet" href="../style.css?v=4"></head><body data-s="">
-<header><a href="../"><img src="../img/logo.png" alt="Frutteria Bigone"></a>
-<nav class="row"><a href="../">Torna al sito</a><a class="ig" href="https://ig.me/m/_frutteria_bigone">Scrivici su Instagram</a></nav></header>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../img/favicon.png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><link rel="stylesheet" href="../style.css?v=5"></head><body class="blog" data-s="">
+<main>
+<!-- Cartolina che porta al sito: foto della stagione e francobollo con la prima frutta di stagione -->
+<div class="cart"><a href="../" aria-label="Frutteria Bigone: vieni a trovarci">
+<img class="foto" alt="" width="540" height="720"><span class="bollo" aria-hidden="true">🏡</span>
+<span class="retro"><span class="saluti">Saluti dalla</span><img class="titolo" src="../img/titolo.png" alt="Frutteria Bigone" width="1080" height="344">
+<span class="vai">Vieni a trovarci <b aria-hidden="true">→</b></span></span></a></div>
+<div class="info"><p><strong class="stato">Banchetto self-service dalle 8 alle 20. In alcuni periodi vendiamo solo su ordinazione: nel dubbio scriveteci su Instagram.</strong></p>
+<a class="btn dark" href="https://ig.me/m/_frutteria_bigone">Scrivici su Instagram</a></div>
 
-<section><div class="w"><h1>Novità dal banchetto</h1><p class="sub">Eventi, offerte e racconti dal campo</p>
-<p><strong class="stato">Banchetto self-service dalle 8 alle 20. In alcuni periodi vendiamo solo su ordinazione: nel dubbio scriveteci su Instagram.</strong></p>
+<section><div class="w"><h1>Novità dal banchetto</h1>
 <div id="posts"><p>Caricamento…</p></div>
 <p style="margin-top:2rem"><a class="btn dark" href="https://maps.app.goo.gl/VXBxzUMq6dUhdws88" target="_blank" rel="noopener">Come arrivare</a> <a class="btn dark" href="../">Cosa c'è di stagione</a></p></div></section>
+</main>
 
 <footer><img src="../img/logo.png" alt="" class="flogo"><p class="note">Frutteria Bigone · Via Brodano 16, Vignola (MO) · Società Agricola Bigone · P.IVA 03515150369</p></footer>
 
 <script src="../sheet.js?v=3"></script>
 <script>
 document.body.dataset.s=stagione();
+document.querySelector('.cart .foto').src=`../img/seasons/${{primavera:'spring',estate:'summer',autunno:'fall',inverno:'winter'}[stagione()]}.jpg`;
+tab('Frutta').then(rows=>{const f=fatti(rows.slice(1)).find(r=>inRange(mese(),r[1],r[2]));if(f)document.querySelector('.bollo').textContent=f[3]}).catch(()=>{});
 tab('Stato','&headers=1').then(r=>stato(modo(r))).catch(()=>{});
 tab('Blog').then(rows=>posts(document.getElementById('posts'),rows,5,true)).catch(()=>{document.getElementById('posts').innerHTML='<p>Le novità sono sul nostro Instagram.</p>'});
 </script></body></html>
